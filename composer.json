@@ -1,0 +1,38 @@
+{
+  "name": "pdi-eest4/entre-ollas-y-recuerdos",
+  "description": "Tienda online de viandas caseras con pedidos por WhatsApp y panel de administración",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "ext-gd": "*",
+    "vlucas/phpdotenv": "^5.6",
+    "slim/slim": "^4.15",
+    "slim/psr7": "^1.8",
+    "slim/php-view": "^3.4"
+  },
+  "scripts": {
+    "migrate": "php scripts/migrate.php",
+    "seed": "php scripts/seed.php",
+    "create-admin": "php scripts/create-admin.php",
+    "serve": "php -S localhost:8000 -t public"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\Controllers\\": "src/controllers/",
+      "App\\Middleware\\": "src/middleware/",
+      "App\\Models\\": "src/models/"
+    },
+    "files": [
+      "./src/utils/html.php",
+      "./src/utils/view.php",
+      "./src/utils/http.php",
+      "./src/utils/validation.php",
+      "./src/utils/images.php"
+    ]
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "license": "MIT"
+}
